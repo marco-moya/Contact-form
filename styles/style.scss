@@ -1,0 +1,227 @@
+$Green-200: hsl(148, 38%, 91%);
+$Green-600: hsl(169, 82%, 27%);
+$Red: hsl(0, 66%, 54%);
+$White: hsl(0, 0%, 100%);
+$Grey-500: hsl(186, 15%, 59%);
+$Grey-900: hsl(187, 24%, 22%);
+$font-Karla: "Karla", sans-serif;
+
+@mixin content-center($direction: column, $justify: center, $align: center){
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin respond-to($breakpoint) {
+  @if ($breakpoint == desktop) {
+    @media (min-width: 62rem) {@content};
+  }
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: $font-Karla;
+  color: $Grey-900;
+  background-color: $Green-200;
+  @include content-center();
+}
+
+.contact {
+  padding: 1.5rem;
+  margin: 1rem;
+  background-color: $White;
+  border-radius: 1rem;
+  @include respond-to(desktop) {
+    width: 100%;
+    max-width: 800px;
+    padding: 3rem;
+  }
+
+  &__title {
+    font-size: 1.8rem;
+  }
+}
+
+.contact-form {
+  margin-top: 1rem;
+
+  &__row {
+    @include respond-to(desktop) {
+      @include content-center(row, space-between, center);
+      gap: 1rem;
+    }
+  }
+
+  &__group {
+    width: 100%;
+    margin-bottom: 1rem;
+    @include content-center(column, center, normal);
+    gap: 0.5rem;
+    font-weight: 400;
+    @include respond-to(desktop) {
+      gap: 1rem;
+    }
+  }
+
+  &__group--query {
+    border: none;
+    margin-top: 1rem;
+    display: block;
+  }
+
+  &__options {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    @include content-center(column, center, normal);
+    gap: 1rem;
+    @include respond-to(desktop) {
+      flex-direction: row;
+    }
+  }
+  
+  &__option {
+    width: 100%;
+    @extend .contact-form__input;
+    @include content-center(row, start, center);
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  &__option:has(.contact-form__radio:checked) {
+    border-color: $Green-600;
+    background-color: $Green-200;
+    font-weight: bold;
+  }
+
+  &__required {
+    color: $Green-600;
+  }
+
+  &__label {
+    margin-top: 1rem;
+  }
+
+  &__input {
+    padding: 0.7rem 1rem;
+    border-radius: 0.4rem;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    @include respond-to(desktop) {
+      padding: 1rem 1.5rem;
+    }
+  }
+  
+  &__input:focus,
+  &__input:hover {
+    border: 2px solid $Green-600;
+    outline: none;
+  }
+
+  &__radio {
+    accent-color: $Green-600;
+  }
+
+  &__error {
+    color: $Red;
+    display: none;
+  }
+
+  &__textarea {
+    height: 220px;
+    resize: none;
+    font-family: $font-Karla;
+    line-height: 1.2rem;
+  }
+
+  &__checkbox-label {
+    margin-top: 2rem;
+    @include content-center(row, start, center);
+    gap: 1rem;
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  &__checkbox:checked {
+    accent-color: $Green-600;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    color: $White;
+    background-color: $Green-600;
+    border-radius: 8px;
+    border: none;
+    letter-spacing: 1px;
+    cursor: pointer;
+    @include respond-to(desktop) {
+      padding: 1.5rem;
+      font-size: 1.2rem;
+    }
+  }
+
+  &__submit:hover {
+    background-color: color-mix(in srgb, $Green-600 80%, black 50%);
+  }
+
+  &__success {
+    width: 70%;
+    max-width: 450px;
+    padding: 1.2rem;
+    @include content-center(column, center, start);
+    gap: 1rem;
+    color: $White;
+    background-color: color-mix(in srgb, $Green-600 80%, black 50%);
+    border-radius: 10px;
+    position: fixed;
+    top: -8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 500ms ease-in-out;
+  }
+
+  &__success-title {
+    @include content-center(row, start, center);
+    gap: 0.6rem;
+  }
+}
+
+
+// Estilos de validación de errores
+.contact-form__input-error {
+  border-color: $Red;
+  outline-color: $Red;
+  
+  &:focus {
+    border-color: $Red;
+    outline-color: $Red;
+  }
+}
+
+.error-message{
+  display: block;
+}
+
+.show-success-message{
+  top: 2rem;
+}
+

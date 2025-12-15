@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Contact form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/style.css">
+
+</head>
+<body>
+
+  <main class="contact">
+    <section class="contact__container">
+      <h1 class="contact__title">Contact Us</h1>
+      <form class="contact-form" id="form-contact">
+        <div class="contact-form__row">
+          <!-- First name -->
+          <div class="contact-form__group" id="group_firstName">
+            <label for="firstName" class="contact-form__label">First Name <span class="contact-form__required">*</span></label>
+            <input type="text" id="firstName" name="firstName" class="contact-form__input" aria-required="true">
+            <span class="contact-form__error" aria-live="assertive">This field is required</span>
+          </div>
+          <!-- Last Name -->
+          <div class="contact-form__group" id="group_lastName">
+            <label for="lastName" class="contact-form__label">Last Name <span class="contact-form__required">*</span></label>
+            <input type="text" id="lastName" name="lastName" class="contact-form__input" aria-required="true">
+            <span class="contact-form__error" aria-live="assertive">This field is required</span>
+          </div>
+        </div>
+        <!-- Email -->
+        <div class="contact-form__group" id="group_email">
+          <label for="email" class="contact-form__label">Email Address <span class="contact-form__required">*</span></label>
+          <input type="email" id="email" name="email" class="contact-form__input" aria-required="true">
+          <span class="contact-form__error" aria-live="assertive">Please enter a valid email address</span>
+        </div>
+        <!-- Query type -->
+        <div class="contact-form__group">
+          <fieldset class="contact-form__group--query">
+            <legend class="contact-form__label">Query Type <span class="contact-form__required">*</span></legend>
+            <div class="contact-form__options">
+              <label class="contact-form__option">
+                <input type="radio" name="queryType" value="general" class="contact-form__radio" aria-required="true">
+                <span class="contact-form__option-label">General Enquiry</span>
+              </label>
+              <label class="contact-form__option">
+                <input type="radio" name="queryType" value="support" class="contact-form__radio" aria-required="true">
+                <span class="contact-form__option-label">Support Request</span>
+              </label>
+            </div>
+            <span class="contact-form__error" aria-live="assertive">Please select a query type</span>
+          </fieldset>
+        </div>
+        <!-- Message -->
+        <div class="contact-form__group" id="group_message">
+          <label for="message" class="contact-form__label">Message <span class="contact-form__required">*</span></label>
+          <textarea id="message" name="message" class="contact-form__input contact-form__textarea" rows="4" aria-required="true"></textarea>
+          <span class="contact-form__error" aria-live="assertive">This field is required</span>
+        </div>
+        <!-- Consent -->
+        <div class="contact-form__group contact-form__group--consent">
+          <label class="contact-form__checkbox-label">
+            <input type="checkbox" name="consent" class="contact-form__checkbox" aria-required="true">
+            <span>I consent to being contacted by the team <span class="contact-form__required">*</span></span>
+          </label>
+          <span class="contact-form__error" aria-live="assertive">To submit this form, please consent to being contacted</span>
+        </div>
+        <button type="submit" class="contact-form__submit">Submit</button>
+      </form>
+      <!-- Success message -->
+      <div class="contact-form__success" aria-live="assertive" tabindex="-1">
+        <h2 class="contact-form__success-title"><img src="./assets/images/icon-success-check.svg" alt="">Message Sent!</h2>
+        <p class="contact-form__success-text">Thanks for completing the form. We'll be in touch soon!</p>
+      </div>
+    </section>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>
